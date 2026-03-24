@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NPD自恋型人格倾向测评</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f6f4f0;
+  --bg-card: #ffffff;
+  --bg-dark: #1a1a1e;
+  --border: #e2ddd6;
+  --border-light: #eae6e0;
+  --text-dark: #1a1a1e;
+  --text-body: #3a3a3c;
+  --text-muted: #8a8580;
+  --accent: #c23c2a;
+  --accent-light: rgba(194,60,42,0.08);
+  --accent-hover: #a83222;
+  --clinical: #2a6b5a;
+  --clinical-light: rgba(42,107,90,0.08);
+  --warm: #b8860b;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Noto Sans SC', sans-serif;
+  background: var(--bg);
+  color: var(--text-body);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Container */
+.container {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Screens */
+.screen { display:none; }
+.screen.active { display:block; animation: fadeIn 0.5s ease; }
+@keyframes fadeIn {
+  from { opacity:0; } to { opacity:1; }
+}
+
+/* ===== INTRO ===== */
+.intro-header {
+  padding: 60px 0 40px;
+  border-bottom: 1px solid var(--border);
+}
+
+.intro-header .edition {
+  font-family: 'Playfair Display', serif;
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 28px;
+}
+
+.intro-header h1 {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 32px;
+  font-weight: 900;
+  line-height: 1.4;
+  color: var(--text-dark);
+  margin-bottom: 12px;
+}
+
+.intro-header .en-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 14px;
+  font-style: italic;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+}
+
+.intro-body {
+  padding: 32px 0;
+}
+
+.intro-body .ref-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  color: var(--clinical);
+  background: var(--clinical-light);
+  padding: 5px 12px;
+  border-radius: 4px;
+  margin-bottom: 20px;
+}
+
+.intro-body .desc {
+  font-size: 15px;
+  line-height: 2;
+  color: var(--text-body);
+  margin-bottom: 24px;
+}
+
+.intro-body .methodology {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 32px;
+}
+
+.methodology h3 {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 12px;
+  letter-spacing: 1px;
+}
+
+.dimension-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+}
+
+.dim-chip {
+  font-size: 12px;
+  color: var(--text-muted);
+  background: var(--bg);
+  padding: 6px 0;
+  border-radius: 4px;
+  text-align: center;
+}
+
+.intro-body .disclaimer {
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--text-muted);
+  padding: 16px;
+  border-left: 2px solid var(--accent);
+  background: var(--accent-light);
+  border-radius: 0 6px 6px 0;
+  margin-bottom: 36px;
+}
+
+.btn-primary {
+  display: block;
+  width: 100%;
+  background: var(--text-dark);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 16px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-family: 'Noto Sans SC';
+  letter-spacing: 1px;
+}
+.btn-primary:hover { background: #2d2d32; transform: translateY(-1px); }
+.btn-primary:active { transform: scale(0.99); }
+
+.intro-footer {
+  padding: 20px 0 40px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* ===== QUIZ ===== */
+.quiz-top {
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 10;
+  padding: 16px 0 12px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.quiz-progress-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.quiz-progress-row .qcount {
+  font-family: 'Playfair Display', serif;
+  font-size: 14px;
+  color: var(--text-dark);
+  font-weight: 700;
+}
+.quiz-progress-row .dim-label {
+  font-size: 11px;
+  color: var(--clinical);
+  background: var(--clinical-light);
+  padding: 3px 10px;
+  border-radius: 100px;
+  font-weight: 500;
+}
+
+.quiz-bar {
+  height: 2px;
+  background: var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.quiz-bar-fill {
+  height: 100%;
+  background: var(--text-dark);
+  transition: width 0.5s ease;
+}
+
+.quiz-question {
+  padding: 36px 0 24px;
+}
+
+.quiz-question h2 {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.7;
+  color: var(--text-dark);
+}
+
+/* Likert scale */
+.likert-wrap {
+  padding-bottom: 40px;
+}
+
+.likert-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.likert-options {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.likert-btn {
+  flex: 1;
+  aspect-ratio: 1;
+  max-width: 72px;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.25s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.likert-btn:hover {
+  border-color: var(--text-dark);
+  color: var(--text-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+.likert-btn.selected {
+  background: var(--text-dark);
+  border-color: var(--text-dark);
+  color: #fff;
+  transform: scale(1.05);
+}
+
+.likert-hint {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+/* ===== RESULT ===== */
+.result-header {
+  padding: 48px 0 32px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.result-header .r-label {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+
+.score-display {
+  margin-bottom: 8px;
+}
+
+.score-big {
+  font-family: 'Playfair Display', serif;
+  font-size: 72px;
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1;
+}
+.score-total {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  color: var(--text-muted);
+}
+
+.score-level {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 20px;
+  border-radius: 100px;
+  margin-top: 16px;
+}
+.level-low { background: #e8f5e9; color: #2e7d32; }
+.level-mid { background: #fff8e1; color: #f57f17; }
+.level-high { background: #fce4ec; color: #c62828; }
+.level-extreme { background: #c62828; color: #fff; }
+
+/* Radar chart */
+.radar-section {
+  padding: 32px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.section-title::before {
+  content: '';
+  display: inline-block;
+  width: 3px;
+  height: 16px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+.radar-canvas-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+/* Dimension breakdown */
+.dim-section {
+  padding: 32px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.dim-row {
+  display: flex;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+.dim-row:last-child { border-bottom:none; }
+
+.dim-rank {
+  font-family: 'Playfair Display', serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-muted);
+  width: 28px;
+  flex-shrink: 0;
+}
+.dim-info { flex:1; }
+.dim-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 4px;
+}
+.dim-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.dim-score {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 700;
+  width: 48px;
+  text-align: right;
+  flex-shrink: 0;
+}
+.dim-bar-wrap {
+  width: 80px;
+  margin-left: 12px;
+  flex-shrink: 0;
+}
+.dim-bar-bg {
+  height: 4px;
+  background: var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.dim-bar-fill {
+  height: 100%;
+  border-radius: 10px;
+  transition: width 1s ease;
+}
+.fill-low { background: var(--clinical); }
+.fill-mid { background: var(--warm); }
+.fill-high { background: var(--accent); }
+
+/* Interpretation */
+.interp-section {
+  padding: 32px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.interp-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 24px;
+  margin-bottom: 16px;
+}
+
+.interp-card h4 {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 10px;
+}
+
+.interp-card p {
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--text-body);
+}
+
+/* Disclaimer */
+.result-disclaimer {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.result-disclaimer .disc-box {
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--text-muted);
+  padding: 16px;
+  border-left: 2px solid var(--accent);
+  background: var(--accent-light);
+  border-radius: 0 6px 6px 0;
+}
+
+.result-actions {
+  padding: 32px 0 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+.share-line {
+  font-size: 12px;
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+.btn-outline {
+  display: inline-block;
+  background: transparent;
+  border: 1.5px solid var(--border);
+  color: var(--text-body);
+  border-radius: 8px;
+  padding: 12px 36px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-family: 'Noto Sans SC';
+}
+.btn-outline:hover {
+  border-color: var(--text-dark);
+  color: var(--text-dark);
+}
+
+.watermark {
+  text-align: center;
+  padding-bottom: 32px;
+  font-size: 11px;
+  color: var(--text-muted);
+  opacity: 0.4;
+  letter-spacing: 1px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- ===== INTRO ===== -->
+  <div class="screen active" id="intro">
+    <div class="intro-header">
+      <div class="edition">Psychological Assessment · 2026</div>
+      <h1>NPD 自恋型人格<br>倾向测评</h1>
+      <div class="en-title">Narcissistic Personality Tendency Scale</div>
+    </div>
+    <div class="intro-body">
+      <div class="ref-tag">参考框架：DSM-5 诊断标准</div>
+      <p class="desc">
+        本测评基于《精神疾病诊断与统计手册》第五版（DSM-5）中自恋型人格障碍的9项核心诊断标准设计，共27题，采用5级Likert量表计分，覆盖自恋人格的全部关键维度。
+      </p>
+
+      <div class="methodology">
+        <h3>测 评 维 度</h3>
+        <div class="dimension-grid">
+          <div class="dim-chip">自大感</div>
+          <div class="dim-chip">成功幻想</div>
+          <div class="dim-chip">特殊感</div>
+          <div class="dim-chip">赞美需求</div>
+          <div class="dim-chip">特权意识</div>
+          <div class="dim-chip">人际利用</div>
+          <div class="dim-chip">共情缺失</div>
+          <div class="dim-chip">嫉妒心理</div>
+          <div class="dim-chip">傲慢态度</div>
+        </div>
+      </div>
+
+      <div class="disclaimer">
+        ⚠️ 本测评仅为心理学科普与自我认知工具，不构成任何临床诊断。自恋型人格障碍的诊断需由持证精神科医师或临床心理师通过系统评估后做出。如您有相关困扰，请寻求专业帮助。
+      </div>
+
+      <button class="btn-primary" onclick="startQuiz()">
+        开始测评 · 约4分钟
+      </button>
+    </div>
+    <div class="intro-footer">
+      仅供自我认知参考 · 非临床诊断工具
+    </div>
+  </div>
+
+  <!-- ===== QUIZ ===== -->
+  <div class="screen" id="quiz">
+    <div class="quiz-top">
+      <div class="quiz-progress-row">
+        <span class="qcount" id="qCount">01 / 27</span>
+        <span class="dim-label" id="dimLabel">自大感</span>
+      </div>
+      <div class="quiz-bar">
+        <div class="quiz-bar-fill" id="quizBarFill" style="width:0%"></div>
+      </div>
+    </div>
+    <div class="quiz-question">
+      <h2 id="quizText"></h2>
+    </div>
+    <div class="likert-wrap">
+      <div class="likert-labels">
+        <span>完全不符合</span>
+        <span>完全符合</span>
+      </div>
+      <div class="likert-options" id="likertOptions"></div>
+      <div class="likert-hint">
+        <span>1</span>
+        <span>2</span>
+        <span>3</span>
+        <span>4</span>
+        <span>5</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== RESULT ===== -->
+  <div class="screen" id="result">
+    <div class="result-header">
+      <div class="r-label">Assessment Result</div>
+      <div class="score-display">
+        <span class="score-big" id="totalScore">0</span>
+        <span class="score-total"> / 135</span>
+      </div>
+      <div id="levelBadge" class="score-level level-low">正常范围</div>
+    </div>
+
+    <div class="radar-section">
+      <div class="section-title">维度分布</div>
+      <div class="radar-canvas-wrap">
+        <canvas id="radarCanvas" width="340" height="340"></canvas>
+      </div>
+    </div>
+
+    <div class="dim-section">
+      <div class="section-title">各维度得分</div>
+      <div id="dimBreakdown"></div>
+    </div>
+
+    <div class="interp-section">
+      <div class="section-title">结果解读</div>
+      <div id="interpContent"></div>
+    </div>
+
+    <div class="result-disclaimer">
+      <div class="disc-box">
+        ⚠️ 本结果仅反映自恋人格特质的相对倾向程度，不代表临床诊断。自恋特质在一定范围内属于正常人格变异，只有当特质显著且持续地影响社会功能和人际关系时，才可能构成人格障碍。如有疑虑，请咨询专业心理健康人士。
+      </div>
+    </div>
+
+    <div class="result-actions">
+      <div class="share-line">📸 截图分享给朋友一起测</div>
+      <button class="btn-outline" onclick="restart()">↻ 重新测评</button>
+    </div>
+    <div class="watermark">NPD自恋型人格倾向测评 · NPTS</div>
+  </div>
+</div>
+
+<script>
+// 9 dimensions, 3 questions each = 27 questions
+// Dimensions: grandiosity, fantasy, specialness, admiration, entitlement, exploitation, empathy_lack, envy, arrogance
+const dims = [
+  { key:'grandiosity', name:'自大感', en:'Grandiosity', sub:'夸大自我重要性' },
+  { key:'fantasy', name:'成功幻想', en:'Fantasy', sub:'沉浸于理想化幻想' },
+  { key:'specialness', name:'特殊感', en:'Specialness', sub:'认为自己独特/不凡' },
+  { key:'admiration', name:'赞美需求', en:'Need for Admiration', sub:'过度寻求他人认可' },
+  { key:'entitlement', name:'特权意识', en:'Entitlement', sub:'期望特殊优待' },
+  { key:'exploitation', name:'人际利用', en:'Exploitation', sub:'利用他人达成目的' },
+  { key:'empathy_lack', name:'共情缺失', en:'Lack of Empathy', sub:'难以识别他人感受' },
+  { key:'envy', name:'嫉妒心理', en:'Envy', sub:'嫉妒他人或觉得被嫉妒' },
+  { key:'arrogance', name:'傲慢态度', en:'Arrogance', sub:'表现出高傲行为' }
+];
+
+const questions = [
+  // Grandiosity (3)
+  { dim:0, text:"我觉得自己在很多方面比身边大多数人更优秀", reverse:false },
+  { dim:0, text:"当我取得成绩时，我觉得这很大程度上是因为我比别人更有能力", reverse:false },
+  { dim:0, text:"我经常觉得自己的贡献没有得到应有的重视", reverse:false },
+  // Fantasy (3)
+  { dim:1, text:"我经常幻想自己获得巨大的成功、权力或者理想的爱情", reverse:false },
+  { dim:1, text:"我相信自己将来一定会做出非凡的成就", reverse:false },
+  { dim:1, text:"和现实生活相比，我脑中理想的人生场景更让我感到满足", reverse:false },
+  // Specialness (3)
+  { dim:2, text:"我觉得自己的问题是独特的，只有同样优秀的人才能理解", reverse:false },
+  { dim:2, text:"我不太愿意和「普通人」花太多时间相处", reverse:false },
+  { dim:2, text:"我觉得一般性的规则或标准不应该完全适用于我", reverse:false },
+  // Admiration (3)
+  { dim:3, text:"当别人没有注意到我的成就时，我会感到失落或烦躁", reverse:false },
+  { dim:3, text:"我很在意别人是否尊重和欣赏我", reverse:false },
+  { dim:3, text:"我发社交媒体时会比较在意点赞和评论的数量", reverse:false },
+  // Entitlement (3)
+  { dim:4, text:"我觉得自己理应得到一些特殊待遇", reverse:false },
+  { dim:4, text:"当别人不按我的期望行事时，我会觉得恼火", reverse:false },
+  { dim:4, text:"在排队或等待时，我心里会觉得自己不应该和别人一样等", reverse:false },
+  // Exploitation (3)
+  { dim:5, text:"为了达成重要目标，利用一下人际关系是可以接受的", reverse:false },
+  { dim:5, text:"我会策略性地与对我有用的人维持关系", reverse:false },
+  { dim:5, text:"在谈判或合作中，我更关注如何让结果对自己最有利", reverse:false },
+  // Empathy Lack (3)
+  { dim:6, text:"别人向我诉说烦恼时，我有时候觉得不耐烦或无聊", reverse:false },
+  { dim:6, text:"我很难真正站在别人的角度去感受他们的痛苦", reverse:false },
+  { dim:6, text:"我觉得太过在意别人的情绪是一种软弱的表现", reverse:false },
+  // Envy (3)
+  { dim:7, text:"看到同龄人比我成功，我内心会有明显的不舒服", reverse:false },
+  { dim:7, text:"我觉得很多人暗地里在嫉妒我", reverse:false },
+  { dim:7, text:"当朋友取得很好的成绩时，我第一反应不是开心而是比较", reverse:false },
+  // Arrogance (3)
+  { dim:8, text:"我有时候会不自觉地表现出居高临下的态度", reverse:false },
+  { dim:8, text:"面对能力不如我的人，我很难掩饰自己的不屑", reverse:false },
+  { dim:8, text:"我觉得大多数人的见解比较肤浅，不值得深入讨论", reverse:false }
+];
+
+let currentQ = 0;
+let answers = new Array(27).fill(0);
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function startQuiz() {
+  currentQ = 0;
+  answers = new Array(27).fill(0);
+  showScreen('quiz');
+  renderQ();
+}
+
+function renderQ() {
+  const q = questions[currentQ];
+  const n = currentQ + 1;
+  document.getElementById('qCount').textContent = String(n).padStart(2,'0') + ' / 27';
+  document.getElementById('dimLabel').textContent = dims[q.dim].name;
+  document.getElementById('quizBarFill').style.width = (n/27*100) + '%';
+  document.getElementById('quizText').textContent = q.text;
+
+  const wrap = document.getElementById('likertOptions');
+  wrap.innerHTML = '';
+  for (let i = 1; i <= 5; i++) {
+    const btn = document.createElement('button');
+    btn.className = 'likert-btn';
+    btn.textContent = i;
+    btn.onclick = () => selectLikert(i);
+    wrap.appendChild(btn);
+  }
+
+  // Animate question
+  const qEl = document.querySelector('.quiz-question');
+  qEl.style.animation = 'none';
+  qEl.offsetHeight;
+  qEl.style.animation = 'fadeIn 0.35s ease';
+}
+
+function selectLikert(val) {
+  answers[currentQ] = val;
+
+  // Highlight
+  document.querySelectorAll('.likert-btn').forEach((b,i) => {
+    b.classList.toggle('selected', i === val - 1);
+  });
+
+  setTimeout(() => {
+    currentQ++;
+    if (currentQ < questions.length) {
+      renderQ();
+    } else {
+      showResult();
+    }
+  }, 300);
+}
+
+function showResult() {
+  showScreen('result');
+
+  // Calculate dimension scores
+  const dimScores = dims.map((d, i) => {
+    const qs = questions.map((q, qi) => q.dim === i ? qi : -1).filter(x => x >= 0);
+    const sum = qs.reduce((a, qi) => a + answers[qi], 0);
+    return { ...d, score: sum, max: 15, pct: Math.round(sum/15*100) };
+  });
+
+  const total = dimScores.reduce((a, d) => a + d.score, 0);
+
+  // Animate total
+  const totalEl = document.getElementById('totalScore');
+  let cnt = 0;
+  const step = Math.max(1, Math.floor(total / 30));
+  const timer = setInterval(() => {
+    cnt += step;
+    if (cnt >= total) { cnt = total; clearInterval(timer); }
+    totalEl.textContent = cnt;
+  }, 35);
+
+  // Level badge
+  const badge = document.getElementById('levelBadge');
+  if (total <= 54) {
+    badge.textContent = '正常范围'; badge.className = 'score-level level-low';
+  } else if (total <= 81) {
+    badge.textContent = '轻度倾向'; badge.className = 'score-level level-mid';
+  } else if (total <= 108) {
+    badge.textContent = '中度倾向'; badge.className = 'score-level level-high';
+  } else {
+    badge.textContent = '高度倾向'; badge.className = 'score-level level-extreme';
+  }
+
+  // Draw radar
+  setTimeout(() => drawRadar(dimScores), 300);
+
+  // Dimension breakdown (sorted by score desc)
+  const sorted = [...dimScores].sort((a, b) => b.score - a.score);
+  const breakdown = document.getElementById('dimBreakdown');
+  breakdown.innerHTML = '';
+  sorted.forEach((d, i) => {
+    const fillClass = d.pct <= 40 ? 'fill-low' : d.pct <= 66 ? 'fill-mid' : 'fill-high';
+    const row = document.createElement('div');
+    row.className = 'dim-row';
+    row.innerHTML = `
+      <div class="dim-rank">${String(i+1).padStart(2,'0')}</div>
+      <div class="dim-info">
+        <div class="dim-name">${d.name}</div>
+        <div class="dim-sub">${d.sub}</div>
+      </div>
+      <div class="dim-score" style="color:${d.pct>66?'var(--accent)':d.pct>40?'var(--warm)':'var(--clinical)'}">${d.score}</div>
+      <div class="dim-bar-wrap">
+        <div class="dim-bar-bg"><div class="dim-bar-fill ${fillClass}" id="dbar${i}" style="width:0%"></div></div>
+      </div>
+    `;
+    breakdown.appendChild(row);
+    setTimeout(() => {
+      document.getElementById('dbar'+i).style.width = d.pct + '%';
+    }, 500 + i * 120);
+  });
+
+  // Interpretation
+  const interp = document.getElementById('interpContent');
+  interp.innerHTML = '';
+
+  // Overall
+  let overallText = '';
+  if (total <= 54) {
+    overallText = '你的自恋人格特质处于正常范围。适度的自我肯定是健康人格的一部分，你在自我认知和人际关系方面保持了较好的平衡。这说明你既能欣赏自己的价值，又能尊重他人的感受和边界。';
+  } else if (total <= 81) {
+    overallText = '你表现出轻度的自恋人格倾向。这可能体现为较强的自信心和成就动机，在职业发展中可能是积极因素。但建议关注在亲密关系中是否存在「只关注自身需求」的模式，适当练习换位思考可以帮助提升关系质量。';
+  } else if (total <= 108) {
+    overallText = '你在多个维度上表现出中度的自恋人格倾向。这可能在一定程度上影响你的人际关系质量和情感亲密度。建议认真反思自己在关系中的互动模式，考虑是否需要寻求专业心理咨询师的帮助，通过系统的自我觉察来优化你的社会功能。';
+  } else {
+    overallText = '你在多个维度上表现出较高的自恋人格倾向。这可能已经对你的人际关系、职业合作和情感健康产生了显著影响。强烈建议寻求专业的心理评估和帮助。请记住，寻求帮助不是软弱的表现，而是自我成长的重要一步。';
+  }
+
+  const overallCard = document.createElement('div');
+  overallCard.className = 'interp-card';
+  overallCard.innerHTML = `<h4>总体评估</h4><p>${overallText}</p>`;
+  interp.appendChild(overallCard);
+
+  // Top 2 dimensions analysis
+  const top2 = sorted.slice(0, 2).filter(d => d.pct > 40);
+  if (top2.length > 0) {
+    const topNames = top2.map(d => `「${d.name}」`).join('和');
+    const topCard = document.createElement('div');
+    topCard.className = 'interp-card';
+    topCard.innerHTML = `<h4>突出特征</h4><p>你得分最高的维度是${topNames}。这意味着在相关的情境和人际互动中，你可能需要特别注意自己的行为模式和内在动机，避免这些特质对重要关系产生负面影响。</p>`;
+    interp.appendChild(topCard);
+  }
+}
+
+function drawRadar(dimScores) {
+  const canvas = document.getElementById('radarCanvas');
+  const ctx = canvas.getContext('2d');
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = 340 * dpr;
+  canvas.height = 340 * dpr;
+  canvas.style.width = '340px';
+  canvas.style.height = '340px';
+  ctx.scale(dpr, dpr);
+
+  const cx = 170, cy = 170, r = 120;
+  const n = 9;
+
+  // Background rings
+  for (let ring = 1; ring <= 5; ring++) {
+    const rr = r * ring / 5;
+    ctx.beginPath();
+    for (let i = 0; i < n; i++) {
+      const angle = (Math.PI * 2 * i / n) - Math.PI / 2;
+      const x = cx + rr * Math.cos(angle);
+      const y = cy + rr * Math.sin(angle);
+      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+    ctx.strokeStyle = '#e2ddd6';
+    ctx.lineWidth = 0.8;
+    ctx.stroke();
+  }
+
+  // Axis lines + labels
+  for (let i = 0; i < n; i++) {
+    const angle = (Math.PI * 2 * i / n) - Math.PI / 2;
+    const x1 = cx + r * Math.cos(angle);
+    const y1 = cy + r * Math.sin(angle);
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(x1, y1);
+    ctx.strokeStyle = '#e2ddd6';
+    ctx.lineWidth = 0.5;
+    ctx.stroke();
+
+    // Label
+    const lx = cx + (r + 22) * Math.cos(angle);
+    const ly = cy + (r + 22) * Math.sin(angle);
+    ctx.fillStyle = '#8a8580';
+    ctx.font = '11px Noto Sans SC';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(dims[i].name, lx, ly);
+  }
+
+  // Data polygon
+  ctx.beginPath();
+  for (let i = 0; i < n; i++) {
+    const angle = (Math.PI * 2 * i / n) - Math.PI / 2;
+    const val = dimScores[i].score / 15;
+    const x = cx + r * val * Math.cos(angle);
+    const y = cy + r * val * Math.sin(angle);
+    i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+  }
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(194,60,42,0.12)';
+  ctx.fill();
+  ctx.strokeStyle = '#c23c2a';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // Data points
+  for (let i = 0; i < n; i++) {
+    const angle = (Math.PI * 2 * i / n) - Math.PI / 2;
+    const val = dimScores[i].score / 15;
+    const x = cx + r * val * Math.cos(angle);
+    const y = cy + r * val * Math.sin(angle);
+    ctx.beginPath();
+    ctx.arc(x, y, 3.5, 0, Math.PI * 2);
+    ctx.fillStyle = '#c23c2a';
+    ctx.fill();
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+  }
+}
+
+function restart() {
+  showScreen('intro');
+}
+</script>
+</body>
+</html>
